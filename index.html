@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Sweet Didi</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#ffe1ec;
+      --bg2:#d7d2ff;
+      --card:#ffffffcc;
+      --text:#2a2a2a;
+      --accent:#ff4d7e;
+      --accent-2:#7c4dff;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #fff8 0 40%, #0000 41%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    .float-heart{
+      position:fixed;
+      left:var(--x);
+      bottom:-60px;
+      font-size: clamp(18px, 2.2vw, 28px);
+      animation: rise var(--t) linear infinite;
+      opacity:.25;
+      user-select:none;
+      pointer-events:none;
+      filter: drop-shadow(0 6px 10px #0001);
+    }
+    .float-heart:nth-child(odd){ color: var(--accent) }
+    .float-heart:nth-child(even){ color: var(--accent-2) }
+
+    @keyframes rise{
+      to{
+        transform: translateY(-120vh) translateX(10px) rotate(12deg);
+        opacity:0;
+      }
+    }
+
+    .wrap{
+      min-height:100dvh;
+      display:grid;
+      place-items:center;
+      padding: 48px 18px;
+    }
+
+    .card{
+      width:min(980px, 92vw);
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid #ffffff88;
+      border-radius: 28px;
+      box-shadow: 0 20px 60px #0000001a;
+      padding: clamp(20px, 4vw, 40px);
+      display:grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(18px, 3.2vw, 36px);
+      align-items:center;
+    }
+
+    @media (max-width:820px){
+      .card{ grid-template-columns: 1fr; text-align:center }
+    }
+
+    .photo{
+      display:grid;
+      place-items:center;
+    }
+    .photo-frame{
+      width: clamp(180px, 34vw, 280px);
+      aspect-ratio:1/1;
+      border-radius: 50%;
+      padding: 10px;
+      background: conic-gradient(from 210deg, var(--accent), var(--accent-2), var(--accent));
+      box-shadow: 0 14px 40px #0000001c;
+      position:relative;
+      isolation:isolate;
+    }
+    .photo-frame::after{
+      content:"";
+      position:absolute; inset:6px;
+      border-radius:50%;
+      background:#fff;
+      z-index:-1;
+      filter: blur(12px);
+      opacity:.4;
+    }
+    .photo-frame img{
+      width:100%; height:100%;
+      border-radius:50%;
+      object-fit:cover;
+      display:block;
+      border:6px solid #fff;
+    }
+
+    .content h1{
+      margin:0 0 8px;
+      font-size: clamp(28px, 5vw, 48px);
+      line-height:1.15;
+      font-weight:700;
+    }
+    .tagline{
+      font-family:"Sacramento", cursive;
+      font-size: clamp(26px, 4.5vw, 42px);
+      color: var(--accent);
+      margin: 0 0 14px;
+    }
+    .content p{
+      margin: 10px 0 22px;
+      font-size: clamp(14px, 2.2vw, 18px);
+      line-height:1.7;
+    }
+
+    .badges{
+      display:flex; flex-wrap:wrap; gap:10px;
+      justify-content:flex-start;
+    }
+    @media (max-width:820px){ .badges{ justify-content:center } }
+
+    .chip{
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px dashed #00000022;
+      background:#fff;
+      font-size:14px;
+      display:inline-flex; align-items:center; gap:8px;
+      box-shadow: 0 6px 18px #00000012;
+    }
+
+    .cta{ margin-top:24px; display:flex; gap:12px; flex-wrap:wrap; }
+    @media (max-width:820px){ .cta{ justify-content:center } }
+
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:12px 18px;
+      border-radius:14px;
+      font-weight:600;
+      transition:.18s;
+      box-shadow: 0 10px 24px #00000018;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color:#fff;
+    }
+    .btn.ghost{
+      background:#fff; color:var(--accent-2);
+      border:1px solid #00000014;
+    }
+    .btn:active{ transform: translateY(1px); filter:saturate(.95) }
+
+    footer{ text-align:center; opacity:.8; font-size:13px; margin-top:14px; }
+    ::selection{ background:#ffecf3 }
+  </style>
+</head>
+<body>
+
+  <!-- Floating background hearts -->
+  <div class="float-heart" style="--x:10vw; --t:16s">❤</div>
+  <div class="float-heart" style="--x:22vw; --t:18s">❤</div>
+  <div class="float-heart" style="--x:35vw; --t:14s">❤</div>
+  <div class="float-heart" style="--x:48vw; --t:20s">❤</div>
+  <div class="float-heart" style="--x:62vw; --t:17s">❤</div>
+  <div class="float-heart" style="--x:75vw; --t:19s">❤</div>
+  <div class="float-heart" style="--x:88vw; --t:15s">❤</div>
+
+  <main class="wrap">
+    <section class="card">
+      <!-- PHOTO SIDE -->
+      <div class="photo">
+        <div class="photo-frame">
+          <img src="https://i.ibb.co/gZRBd2TX/didi-and-me.jpg" alt="didi-and-me">
+        </div>
+      </div>
+
+      <!-- TEXT SIDE -->
+      <div class="content">
+        <div class="tagline">For My Sweet Didi 💖</div>
+        <h1>Behind every smile of mine, there's a little magic of your's</h1>
+        <p>
+          My always there person! Thanks for motivating me when I used to lose hope. Whenever life feels tough, I know you will always stand beside me.
+          <strong>Thank you, Didi for everything!</strong>.
+          Didi you are my inspiration, my strength, and my forever safe place.🌸
+        </p>
+
+        <div class="badges">
+          <span class="chip">💞 Caring</span>
+          <span class="chip">🌟 Inspiring</span>
+          <span class="chip">🛡 Protector</span>
+          <span class="chip">🎉 Fun to be with</span>
+        </div>
+
+        <div class="cta">
+          <button class="btn primary" onclick="alert('I Love you Didi! 💗')">I Love You, Didi!</button>
+          <button class="btn ghost" onclick="alert('You’re the best! ✨')">You’re the Best</button>
+        </div>
+
+        <footer>Made with ❤ by your Shreyu</footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
